@@ -6,85 +6,258 @@
   <title>Widi Maharani | Portofolio</title>
   <style>
     :root {
-      --bg: #fafaf7;
-      --text: #1f1f1f;
-      --muted: #6b6b6b;
-      --accent: #2f5d50;
-      --line: #e4e2dc;
+      --bg: #f6f3ee;
+      --card: #fffdf9;
+      --text: #222019;
+      --muted: #77716a;
+      --accent: #2e5a4c;
+      --line: #e6e0d6;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Georgia, serif;
+      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 60px 24px;
     }
-    h1 { font-size: 2.4rem; font-weight: normal; margin-bottom: 8px; }
-    h2 {
-      font-family: "Helvetica Neue", Arial, sans-serif;
-      font-size: 0.85rem;
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 240px;
+      gap: 48px;
+      align-items: center;
+      padding: 96px 0 72px;
+    }
+    .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--muted);
-      margin: 56px 0 20px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--line);
+      color: var(--accent);
+      margin-bottom: 14px;
     }
-    p { margin-bottom: 14px; }
-    .role { color: var(--accent); font-style: italic; margin-bottom: 20px; }
-    .project { margin-bottom: 32px; }
-    .project h3 { font-weight: normal; font-size: 1.2rem; margin-bottom: 4px; }
-    .project .meta { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
-    a { color: var(--accent); }
-    footer { margin-top: 64px; font-size: 0.9rem; color: var(--muted); }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: normal;
+      font-size: 3.2rem;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+    .lead { font-size: 1.1rem; color: #4a463f; max-width: 520px; }
+    .photo {
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid var(--card);
+      box-shadow: 0 10px 30px rgba(34, 32, 25, 0.12);
+    }
+
+    /* SECTIONS */
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    h2 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 1.8rem;
+      margin-bottom: 24px;
+    }
+    .about p { max-width: 640px; margin-bottom: 14px; color: #3d3a34; }
+
+    /* SKILLS */
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill {
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+    }
+    .skill-group { margin-bottom: 22px; }
+    .skill-group h3 {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* PROJECTS */
+    .projects { display: grid; gap: 28px; }
+    .project {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .project img {
+      width: 100%;
+      height: 100%;
+      min-height: 220px;
+      object-fit: cover;
+      background: #ece7de;
+    }
+    .project-body { padding: 28px; }
+    .project-tag {
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .project h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+    }
+    .project p { color: #4a463f; font-size: 0.95rem; margin-bottom: 12px; }
+    .project ul { padding-left: 18px; color: #4a463f; font-size: 0.95rem; margin-bottom: 14px; }
+    .project a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .project a:hover { text-decoration: underline; }
+
+    /* CONTACT */
+    .contact-links { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+    .contact-links a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+    }
+    .contact-links a:hover { border-color: var(--accent); }
+
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 720px) {
+      .hero { grid-template-columns: 1fr; text-align: left; padding: 64px 0 48px; }
+      .photo { width: 180px; height: 180px; order: -1; }
+      h1 { font-size: 2.4rem; }
+      .project { grid-template-columns: 1fr; }
+      .project img { min-height: 180px; }
+    }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1>Widi Maharani</h1>
-    <p class="role">Mahasiswa · Tertarik pada ...</p>
-    <p>
-      Tulis 2–3 kalimat tentang dirimu dengan bahasamu sendiri. Apa yang kamu suka kerjakan,
-      dan apa yang ingin kamu pelajari saat magang.
-    </p>
-  </header>
+  <div class="wrap">
 
-  <section>
-    <h2>Proyek</h2>
+    <!-- HERO -->
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Portofolio · Mahasiswa</p>
+        <h1>Widi Maharani</h1>
+        <p class="lead">
+          [ISI: 2–3 kalimat tentang dirimu. Contoh: "Mahasiswa Sistem Informasi yang senang merapikan data
+          berantakan menjadi sesuatu yang mudah dibaca. Sedang mencari pengalaman magang di bidang analisis data."]
+        </p>
+      </div>
+      <img class="photo" src="foto.jpg" alt="Foto Widi Maharani">
+    </header>
 
-    <div class="project">
-      <h3>Nama Proyek 1</h3>
-      <div class="meta">Tugas kuliah · 2025 · Tools yang dipakai</div>
-      <p>Jelaskan masalahnya, apa yang kamu buat, dan hasilnya. Kalau ada angka, sebutkan.</p>
-      <a href="#">Lihat di GitHub →</a>
-    </div>
+    <!-- TENTANG -->
+    <section class="about" id="tentang">
+      <h2>Tentang saya</h2>
+      <p>
+        [ISI: ceritakan latar belakangmu. Kuliah di mana, jurusan apa, dan apa yang membuatmu tertarik
+        di bidang ini. Tulis seperti kamu bercerita, bukan seperti CV.]
+      </p>
+      <p>
+        [ISI: apa yang sedang ingin kamu pelajari saat magang, dan apa yang bisa kamu bantu sejak hari pertama.]
+      </p>
+    </section>
 
-    <div class="project">
-      <h3>Nama Proyek 2</h3>
-      <div class="meta">Organisasi · 2024 · Tools yang dipakai</div>
-      <p>Ceritakan perannya dan apa yang kamu pelajari dari situ.</p>
-    </div>
-  </section>
+    <!-- KEAHLIAN -->
+    <section id="keahlian">
+      <h2>Keahlian</h2>
 
-  <section>
-    <h2>Keahlian</h2>
-    <p>Tulis keahlian yang benar-benar kamu kuasai, misalnya Excel, Canva, atau Python.</p>
-  </section>
+      <div class="skill-group">
+        <h3>Teknis</h3>
+        <div class="skills">
+          <span class="skill">[ISI: Excel]</span>
+          <span class="skill">[ISI: Python]</span>
+          <span class="skill">[ISI: SQL]</span>
+        </div>
+      </div>
 
-  <section>
-    <h2>Kontak</h2>
-    <p>
-      <a href="mailto:emailmu@gmail.com">emailmu@gmail.com</a> ·
-      <a href="https://linkedin.com/in/usernamemu">LinkedIn</a> ·
-      <a href="https://github.com/wiiudidi">GitHub</a>
-    </p>
-  </section>
+      <div class="skill-group">
+        <h3>Desain dan presentasi</h3>
+        <div class="skills">
+          <span class="skill">[ISI: Canva]</span>
+          <span class="skill">[ISI: PowerPoint]</span>
+        </div>
+      </div>
 
-  <footer>© 2026 Widi Maharani</footer>
+      <div class="skill-group">
+        <h3>Bahasa</h3>
+        <div class="skills">
+          <span class="skill">Indonesia (native)</span>
+          <span class="skill">[ISI: Inggris, tingkat kamu]</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYEK -->
+    <section id="proyek">
+      <h2>Pengalaman dan proyek</h2>
+      <div class="projects">
+
+        <article class="project">
+          <img src="proyek1.png" alt="Screenshot proyek 1">
+          <div class="project-body">
+            <p class="project-tag">[ISI: Tugas kuliah · 2025]</p>
+            <h3>[ISI: Nama proyek]</h3>
+            <p>[ISI: Masalahnya apa, kamu mengerjakan apa, dan hasilnya bagaimana.]</p>
+            <ul>
+              <li>[ISI: hal yang kamu kerjakan, misalnya membersihkan 2.000 baris data]</li>
+              <li>[ISI: hasil atau yang kamu pelajari]</li>
+            </ul>
+            <a href="#">Lihat detail →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <img src="proyek2.png" alt="Screenshot proyek 2">
+          <div class="project-body">
+            <p class="project-tag">[ISI: Organisasi · 2024]</p>
+            <h3>[ISI: Nama proyek atau peran]</h3>
+            <p>[ISI: Perananmu di sana dan apa yang kamu pelajari.]</p>
+            <ul>
+              <li>[ISI: tanggung jawab kamu]</li>
+              <li>[ISI: hasil yang bisa kamu tunjukkan]</li>
+            </ul>
+            <a href="#">Lihat detail →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- KONTAK -->
+    <section id="kontak">
+      <h2>Mari terhubung</h2>
+      <p style="margin-bottom: 20px; color: #4a463f;">
+        Terbuka untuk peluang magang dan diskusi. Biasanya saya membalas dalam 1–2 hari.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:[ISI: emailmu]@gmail.com">Email</a>
+        <a href="https://linkedin.com/in/[ISI: usernamemu]">LinkedIn</a>
+        <a href="https://github.com/WidiMaharani">GitHub</a>
+      </div>
+    </section>
+
+    <footer>© 2026 Widi Maharani · Dibuat dengan HTML dan GitHub Pages</footer>
+
+  </div>
 
 </body>
 </html>
