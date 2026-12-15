@@ -16,112 +16,160 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+      font-family: "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.7;
     }
     .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
 
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(246, 243, 238, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      z-index: 10;
+    }
+    nav .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 64px;
+    }
+    .logo { font-family: Georgia, serif; font-size: 1.1rem; color: var(--text); text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 24px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    nav a:hover { color: var(--accent); }
+
     /* HERO */
     .hero {
       display: grid;
-      grid-template-columns: 1fr 240px;
-      gap: 48px;
+      grid-template-columns: 1fr 260px;
+      gap: 56px;
       align-items: center;
-      padding: 96px 0 72px;
+      padding: 96px 0 80px;
     }
     .eyebrow {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
     h1 {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: normal;
-      font-size: 3.2rem;
-      line-height: 1.1;
-      margin-bottom: 18px;
+      font-size: 3.4rem;
+      line-height: 1.05;
+      margin-bottom: 20px;
     }
-    .lead { font-size: 1.1rem; color: #4a463f; max-width: 520px; }
-    .photo {
-      width: 240px;
-      height: 240px;
+    .lead { font-size: 1.08rem; color: #4a463f; max-width: 540px; margin-bottom: 32px; }
+    .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: 12px 22px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.92rem;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .btn.solid { background: var(--accent); color: #fff; }
+    .btn:hover { opacity: 0.88; }
+
+    .photo-wrap {
+      width: 260px;
+      height: 260px;
       border-radius: 50%;
-      object-fit: cover;
+      overflow: hidden;
       border: 6px solid var(--card);
-      box-shadow: 0 10px 30px rgba(34, 32, 25, 0.12);
+      box-shadow: 0 12px 36px rgba(34, 32, 25, 0.12);
     }
+    .photo-wrap img { width: 100%; height: 100%; object-fit: cover; }
 
     /* SECTIONS */
-    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    section { padding: 72px 0; border-top: 1px solid var(--line); }
+    .label {
+      font-size: 0.76rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
     h2 {
       font-family: Georgia, serif;
       font-weight: normal;
-      font-size: 1.8rem;
-      margin-bottom: 24px;
+      font-size: 2rem;
+      margin-bottom: 28px;
     }
-    .about p { max-width: 640px; margin-bottom: 14px; color: #3d3a34; }
+    .about p { max-width: 680px; color: #3d3a34; margin-bottom: 16px; }
+
+    /* CARDS */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .card h3 {
+      font-family: Georgia, serif;
+      font-weight: normal;
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+    .card .meta { font-size: 0.86rem; color: var(--muted); margin-bottom: 12px; }
+    .card ul { padding-left: 18px; color: #4a463f; font-size: 0.95rem; }
+    .card li { margin-bottom: 6px; }
+
+    .timeline-item { margin-bottom: 28px; }
+    .timeline-item:last-child { margin-bottom: 0; }
 
     /* SKILLS */
     .skills { display: flex; flex-wrap: wrap; gap: 10px; }
     .skill {
       background: var(--card);
       border: 1px solid var(--line);
-      padding: 8px 16px;
+      padding: 9px 18px;
       border-radius: 999px;
       font-size: 0.92rem;
     }
-    .skill-group { margin-bottom: 22px; }
-    .skill-group h3 {
-      font-size: 0.85rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .interest {
+      display: inline-block;
+      margin-top: 24px;
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-style: italic;
     }
 
-    /* PROJECTS */
-    .projects { display: grid; gap: 28px; }
-    .project {
+    /* CERTIFICATES */
+    .cert-box {
       background: var(--card);
-      border: 1px solid var(--line);
+      border: 1px dashed #cfc8bb;
       border-radius: 16px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
+      padding: 40px;
+      text-align: center;
     }
-    .project img {
-      width: 100%;
-      height: 100%;
-      min-height: 220px;
-      object-fit: cover;
-      background: #ece7de;
+    .cert-box p { color: #4a463f; margin-bottom: 20px; }
+
+    /* PROJECTS PLACEHOLDER */
+    .soon {
+      background: var(--card);
+      border: 1px dashed #cfc8bb;
+      border-radius: 16px;
+      padding: 40px;
+      text-align: center;
+      color: var(--muted);
     }
-    .project-body { padding: 28px; }
-    .project-tag {
-      font-size: 0.78rem;
-      color: var(--accent);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .project h3 {
-      font-family: Georgia, serif;
-      font-weight: normal;
-      font-size: 1.35rem;
-      margin-bottom: 10px;
-    }
-    .project p { color: #4a463f; font-size: 0.95rem; margin-bottom: 12px; }
-    .project ul { padding-left: 18px; color: #4a463f; font-size: 0.95rem; margin-bottom: 14px; }
-    .project a { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
-    .project a:hover { text-decoration: underline; }
 
     /* CONTACT */
-    .contact-links { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 8px; }
     .contact-links a {
       color: var(--accent);
       text-decoration: none;
@@ -133,129 +181,181 @@
     footer {
       padding: 40px 0;
       border-top: 1px solid var(--line);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
     /* RESPONSIVE */
     @media (max-width: 720px) {
-      .hero { grid-template-columns: 1fr; text-align: left; padding: 64px 0 48px; }
-      .photo { width: 180px; height: 180px; order: -1; }
-      h1 { font-size: 2.4rem; }
-      .project { grid-template-columns: 1fr; }
-      .project img { min-height: 180px; }
+      nav ul { gap: 14px; }
+      nav a { font-size: 0.82rem; }
+      .hero { grid-template-columns: 1fr; padding: 64px 0 56px; }
+      .photo-wrap { width: 200px; height: 200px; order: -1; }
+      h1 { font-size: 2.6rem; }
+      .grid-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
+  <nav>
+    <div class="wrap">
+      <a href="#home" class="logo">Widi Maharani</a>
+      <ul>
+        <li><a href="#tentang">Tentang</a></li>
+        <li><a href="#pengalaman">Pengalaman</a></li>
+        <li><a href="#keahlian">Keahlian</a></li>
+        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+  </nav>
+
   <div class="wrap">
 
     <!-- HERO -->
-    <header class="hero">
+    <header class="hero" id="home">
       <div>
-        <p class="eyebrow">Portofolio · Mahasiswa</p>
+        <p class="eyebrow">Mahasiswi Sistem Informasi · Peminatan Data Science</p>
         <h1>Widi Maharani</h1>
         <p class="lead">
-          [ISI: 2–3 kalimat tentang dirimu. Contoh: "Mahasiswa Sistem Informasi yang senang merapikan data
-          berantakan menjadi sesuatu yang mudah dibaca. Sedang mencari pengalaman magang di bidang analisis data."]
+          Mahasiswa Sistem Informasi di Universitas Budi Luhur dengan peminatan Data Science yang memiliki ketertarikan pada analisis data, pemrograman, dan pengembangan solusi berbasis teknologi. Senang mengeksplorasi data, menemukan pola, serta mengubah informasi menjadi insight yang bernilai. Terus mengembangkan kemampuan teknis dan analitis untuk mempersiapkan diri menghadapi tantangan di dunia profesional.
         </p>
+        <div class="btns">
+          <a class="btn solid" href="cv.pdf" download>Download CV</a>
+          <a class="btn" href="#kontak">Hubungi saya</a>
+        </div>
       </div>
-      <img class="photo" src="foto.jpg" alt="Foto Widi Maharani">
+      <div class="photo-wrap">
+        <img src="foto.jpg" alt="Foto Widi Maharani">
+      </div>
     </header>
 
     <!-- TENTANG -->
     <section class="about" id="tentang">
-      <h2>Tentang saya</h2>
+      <p class="label">01 · Tentang saya</p>
+      <h2>Sedikit tentang saya</h2>
       <p>
-        [ISI: ceritakan latar belakangmu. Kuliah di mana, jurusan apa, dan apa yang membuatmu tertarik
-        di bidang ini. Tulis seperti kamu bercerita, bukan seperti CV.]
+        Saya merupakan mahasiswa Program Studi Sistem Informasi di Universitas Budi Luhur angkatan 2024 dengan peminatan Data Science. Saya tertarik pada bagaimana data dapat diolah menjadi informasi yang bermakna dan digunakan sebagai dasar dalam memahami permasalahan serta mendukung pengambilan keputusan. Melalui perkuliahan, saya terus mempelajari pemrograman, pengolahan data, dan pendekatan analisis menggunakan berbagai tools seperti Python, Google Colab, dan Visual Studio Code.
       </p>
       <p>
-        [ISI: apa yang sedang ingin kamu pelajari saat magang, dan apa yang bisa kamu bantu sejak hari pertama.]
+        Selain berfokus pada pengembangan kemampuan akademis dan teknis, saya juga aktif dalam kegiatan organisasi. Saat ini, saya dipercaya sebagai Ketua Himpunan Mahasiswa Sistem Informasi (HIMASI) periode 2026/2027. Pengalaman tersebut memperkuat kemampuan saya dalam kepemimpinan, koordinasi tim, komunikasi, dan penyelesaian masalah.
       </p>
+      <p>
+        Ke depannya, saya ingin memperdalam kompetensi di bidang Data Science, khususnya dalam mengolah dan menganalisis data untuk menghasilkan insight yang dapat diterapkan dalam permasalahan nyata. Saya terbuka terhadap kesempatan belajar, berkolaborasi, dan mendapatkan pengalaman profesional yang dapat membantu saya berkembang di bidang teknologi dan data.
+      </p>
+    </section>
+
+    <!-- PENGALAMAN & PENDIDIKAN -->
+    <section id="pengalaman">
+      <p class="label">02 · Perjalanan</p>
+      <h2>Pengalaman dan pendidikan</h2>
+      <div class="grid-2">
+
+        <div class="card">
+          <p class="label" style="margin-bottom: 8px;">Organisasi</p>
+          <div class="timeline-item">
+            <h3>Ketua HIMASI</h3>
+            <div class="meta">Universitas Budi Luhur · 2026/2027</div>
+            <ul>
+              <li>Memimpin kepengurusan Himpunan Mahasiswa Sistem Informasi.</li>
+              <li>Mengoordinasikan program kerja dan kegiatan organisasi.</li>
+              <li>Membangun komunikasi dengan dosen, mahasiswa, dan pihak eksternal.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <h3>Wakil Ketua PMR</h3>
+            <div class="meta">SMAN 7 Tangerang Selatan</div>
+            <ul>
+              <li>Membantu ketua menjalankan program kerja PMR.</li>
+              <li>Mengoordinasikan anggota saat kegiatan sekolah.</li>
+              <li>Berpartisipasi dalam kegiatan sosial dan kesehatan.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <p class="label" style="margin-bottom: 8px;">Pendidikan</p>
+          <div class="timeline-item">
+            <h3>S1 Sistem Informasi</h3>
+            <div class="meta">Universitas Budi Luhur · 2024 – sekarang</div>
+            <p>Peminatan Data Science.</p>
+          </div>
+          <div class="timeline-item">
+            <h3>SMA Jurusan IPA</h3>
+            <div class="meta">SMAN 7 Tangerang Selatan · 2021 – 2024</div>
+          </div>
+          <div class="timeline-item">
+            <h3>SMP</h3>
+            <div class="meta">SMPN 15 Tangerang Selatan · 2019 – 2021</div>
+          </div>
+        </div>
+
+      </div>
     </section>
 
     <!-- KEAHLIAN -->
     <section id="keahlian">
-      <h2>Keahlian</h2>
+      <p class="label">03 · Keahlian</p>
+      <h2>Yang bisa saya kerjakan</h2>
 
-      <div class="skill-group">
-        <h3>Teknis</h3>
-        <div class="skills">
-          <span class="skill">[ISI: Excel]</span>
-          <span class="skill">[ISI: Python]</span>
-          <span class="skill">[ISI: SQL]</span>
-        </div>
+      <p class="label" style="margin-bottom: 12px;">Alat</p>
+      <div class="skills" style="margin-bottom: 32px;">
+        <span class="skill">Visual Studio Code</span>
+        <span class="skill">Google Colab</span>
       </div>
 
-      <div class="skill-group">
-        <h3>Desain dan presentasi</h3>
-        <div class="skills">
-          <span class="skill">[ISI: Canva]</span>
-          <span class="skill">[ISI: PowerPoint]</span>
-        </div>
+      <p class="label" style="margin-bottom: 12px;">Soft skill</p>
+      <div class="skills">
+        <span class="skill">Leadership</span>
+        <span class="skill">Manajemen Organisasi</span>
+        <span class="skill">Kerja Sama Tim</span>
+        <span class="skill">Komunikasi</span>
       </div>
 
-      <div class="skill-group">
-        <h3>Bahasa</h3>
-        <div class="skills">
-          <span class="skill">Indonesia (native)</span>
-          <span class="skill">[ISI: Inggris, tingkat kamu]</span>
-        </div>
+      <span class="interest">Sedang memperdalam Data Science.</span>
+    </section>
+
+    <!-- SERTIFIKAT -->
+    <section id="sertifikat">
+      <p class="label">04 · Sertifikat</p>
+      <h2>Pelatihan dan sertifikat</h2>
+      <div class="cert-box">
+        <p>Semua sertifikat yang saya dapatkan selama kuliah tersimpan di folder berikut.</p>
+        <a class="btn solid" href="https://drive.google.com/drive/folders/141gQMJmHHvYkNf8F_YdIOtZtiKgCabnQ" target="_blank" rel="noopener">Lihat sertifikat</a>
       </div>
     </section>
 
-    <!-- PROYEK -->
+    <!-- PROYEK (kerangka, diisi nanti) -->
     <section id="proyek">
-      <h2>Pengalaman dan proyek</h2>
-      <div class="projects">
-
-        <article class="project">
-          <img src="proyek1.png" alt="Screenshot proyek 1">
-          <div class="project-body">
-            <p class="project-tag">[ISI: Tugas kuliah · 2025]</p>
-            <h3>[ISI: Nama proyek]</h3>
-            <p>[ISI: Masalahnya apa, kamu mengerjakan apa, dan hasilnya bagaimana.]</p>
-            <ul>
-              <li>[ISI: hal yang kamu kerjakan, misalnya membersihkan 2.000 baris data]</li>
-              <li>[ISI: hasil atau yang kamu pelajari]</li>
-            </ul>
-            <a href="#">Lihat detail →</a>
-          </div>
-        </article>
-
-        <article class="project">
-          <img src="proyek2.png" alt="Screenshot proyek 2">
-          <div class="project-body">
-            <p class="project-tag">[ISI: Organisasi · 2024]</p>
-            <h3>[ISI: Nama proyek atau peran]</h3>
-            <p>[ISI: Perananmu di sana dan apa yang kamu pelajari.]</p>
-            <ul>
-              <li>[ISI: tanggung jawab kamu]</li>
-              <li>[ISI: hasil yang bisa kamu tunjukkan]</li>
-            </ul>
-            <a href="#">Lihat detail →</a>
-          </div>
-        </article>
-
+      <p class="label">05 · Proyek</p>
+      <h2>Proyek</h2>
+      <div class="soon">
+        Proyek akan ditambahkan segera.
       </div>
+      <!-- Nanti tambahkan kartu proyek di sini, contoh:
+      <div class="card">
+        <h3>Nama Proyek</h3>
+        <div class="meta">Tugas kuliah · 2026 · Google Colab</div>
+        <p>Penjelasan singkat.</p>
+      </div>
+      -->
     </section>
 
     <!-- KONTAK -->
     <section id="kontak">
+      <p class="label">06 · Kontak</p>
       <h2>Mari terhubung</h2>
       <p style="margin-bottom: 20px; color: #4a463f;">
-        Terbuka untuk peluang magang dan diskusi. Biasanya saya membalas dalam 1–2 hari.
+        Terbuka untuk peluang magang dan diskusi. Silakan hubungi saya lewat email atau LinkedIn.
       </p>
       <div class="contact-links">
-        <a href="mailto:[ISI: emailmu]@gmail.com">Email</a>
-        <a href="https://linkedin.com/in/[ISI: usernamemu]">LinkedIn</a>
-        <a href="https://github.com/WidiMaharani">GitHub</a>
+        <a href="mailto:widimaharani72@gmail.com">widimaharani72@gmail.com</a>
+        <a href="https://www.linkedin.com/in/widi-maharani-6b2587421" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </section>
 
-    <footer>© 2026 Widi Maharani · Dibuat dengan HTML dan GitHub Pages</footer>
+    <footer>© 2026 Widi Maharani</footer>
 
   </div>
 
