@@ -110,6 +110,18 @@
     }
     .about p { max-width: 680px; color: #3d3a34; margin-bottom: 16px; }
 
+    /* FOTO KEDUA */
+    .photo-second {
+      width: 100%;
+      max-width: 680px;
+      aspect-ratio: 3 / 2;
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 32px;
+      border: 1px solid var(--line);
+    }
+    .photo-second img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+
     /* CARDS */
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
     .card {
@@ -235,6 +247,11 @@
     <section class="about" id="tentang">
       <p class="label">01 · Tentang saya</p>
       <h2>Sedikit tentang saya</h2>
+
+      <div class="photo-second">
+        <img src="foto2.jpg" alt="Foto Widi Maharani lainnya">
+      </div>
+
       <p>
         Saya merupakan mahasiswa Program Studi Sistem Informasi di Universitas Budi Luhur angkatan 2024 dengan peminatan Data Science. Saya tertarik pada bagaimana data dapat diolah menjadi informasi yang bermakna dan digunakan sebagai dasar dalam memahami permasalahan serta mendukung pengambilan keputusan. Melalui perkuliahan, saya terus mempelajari pemrograman, pengolahan data, dan pendekatan analisis menggunakan berbagai tools seperti Python, Google Colab, dan Visual Studio Code.
       </p>
