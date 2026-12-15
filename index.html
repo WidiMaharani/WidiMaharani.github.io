@@ -160,15 +160,56 @@
       font-style: italic;
     }
 
-    /* CERTIFICATES */
-    .cert-box {
-      background: var(--card);
-      border: 1px dashed #cfc8bb;
-      border-radius: 16px;
-      padding: 40px;
-      text-align: center;
+    /* SERTIFIKAT */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
     }
-    .cert-box p { color: #4a463f; margin-bottom: 20px; }
+    .cert-item {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cert-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 22px rgba(34, 32, 25, 0.08);
+    }
+    .cert-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #efebe3;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+    }
+    .cert-thumb img { width: 100%; height: 100%; object-fit: contain; background: #fff; display: block; }
+    .cert-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cert-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .cert-title { font-family: Georgia, serif; font-size: 1.02rem; line-height: 1.35; }
+    .cert-meta { font-size: 0.84rem; color: var(--muted); }
+    .cert-open {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 0.86rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
 
     /* PROJECTS PLACEHOLDER */
     .soon {
@@ -205,6 +246,9 @@
       .photo-wrap { width: 200px; height: 200px; order: -1; }
       h1 { font-size: 2.6rem; }
       .grid-2 { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .cert-body { padding: 12px; }
+      .cert-title { font-size: 0.92rem; }
     }
   </style>
 </head>
@@ -217,7 +261,7 @@
         <li><a href="#tentang">Tentang</a></li>
         <li><a href="#pengalaman">Pengalaman</a></li>
         <li><a href="#keahlian">Keahlian</a></li>
-        <li><a href="#proyek">Proyek</a></li>
+        <li><a href="#sertifikat">Sertifikat</a></li>
         <li><a href="#kontak">Kontak</a></li>
       </ul>
     </div>
@@ -337,10 +381,82 @@
     <section id="sertifikat">
       <p class="label">04 · Sertifikat</p>
       <h2>Pelatihan dan sertifikat</h2>
-      <div class="cert-box">
-        <p>Semua sertifikat yang saya dapatkan selama kuliah tersimpan di folder berikut.</p>
-        <a class="btn solid" href="https://drive.google.com/drive/folders/141gQMJmHHvYkNf8F_YdIOtZtiKgCabnQ" target="_blank" rel="noopener">Lihat sertifikat</a>
+
+      <div class="cert-grid">
+
+        <a class="cert-item" href="cert1.png" target="_blank" rel="noopener">
+          <div class="cert-thumb"><img src="cert1.png" alt="Sertifikat Webinar Cakrawala"></div>
+          <div class="cert-body">
+            <span class="cert-role">Peserta</span>
+            <span class="cert-title">Webinar Cakrawala Vol. II: Sinergi Teknologi Artificial Fish Apartment</span>
+            <span class="cert-meta">Universitas Diponegoro · 23 Mei 2026</span>
+            <span class="cert-open">Buka sertifikat →</span>
+          </div>
+        </a>
+
+        <a class="cert-item" href="cert2.pdf" target="_blank" rel="noopener">
+          <div class="cert-thumb">PDF</div>
+          <div class="cert-body">
+            <span class="cert-role">Peserta</span>
+            <span class="cert-title">Kuliah Umum: AI dalam Pendidikan</span>
+            <span class="cert-meta">Fakultas Teknologi Informasi UBL · 11 Okt 2024</span>
+            <span class="cert-open">Buka sertifikat →</span>
+          </div>
+        </a>
+
+        <a class="cert-item" href="cert3.pdf" target="_blank" rel="noopener">
+          <div class="cert-thumb">PDF</div>
+          <div class="cert-body">
+            <span class="cert-role">Peserta</span>
+            <span class="cert-title">Kuliah Umum: Logika Matematika untuk Ilmu Komputer, Robotika, dan IoT</span>
+            <span class="cert-meta">Fakultas Teknologi Informasi UBL · 20 Des 2024</span>
+            <span class="cert-open">Buka sertifikat →</span>
+          </div>
+        </a>
+
+        <a class="cert-item" href="cert4.pdf" target="_blank" rel="noopener">
+          <div class="cert-thumb">PDF</div>
+          <div class="cert-body">
+            <span class="cert-role">Peserta</span>
+            <span class="cert-title">One Day Kebudiluhuran: Teknologi dan Manusia</span>
+            <span class="cert-meta">Pusat Pengembangan Kebudiluhuran UBL · 3 Juli 2025</span>
+            <span class="cert-open">Buka sertifikat →</span>
+          </div>
+        </a>
+
+        <a class="cert-item" href="cert5.pdf" target="_blank" rel="noopener">
+          <div class="cert-thumb">PDF</div>
+          <div class="cert-body">
+            <span class="cert-role">Panitia</span>
+            <span class="cert-title">Forum Diskusi Tugas Akhir</span>
+            <span class="cert-meta">Fakultas Teknologi Informasi UBL · 25 Apr 2026</span>
+            <span class="cert-open">Buka sertifikat →</span>
+          </div>
+        </a>
+
+        <a class="cert-item" href="cert6.pdf" target="_blank" rel="noopener">
+          <div class="cert-thumb">PDF</div>
+          <div class="cert-body">
+            <span class="cert-role">Peserta</span>
+            <span class="cert-title">Seminar Future Boss: Kenalan sama Dunia Project Manager</span>
+            <span class="cert-meta">Dies Natalis Universitas Trilogi · 29 Apr 2025</span>
+            <span class="cert-open">Buka sertifikat →</span>
+          </div>
+        </a>
+
+        <a class="cert-item" href="cert7.pdf" target="_blank" rel="noopener">
+          <div class="cert-thumb">PDF</div>
+          <div class="cert-body">
+            <span class="cert-role">Narasumber</span>
+            <span class="cert-title">Digitalisasi Administrasi dan Peningkatan Kompetensi Kader Posyandu</span>
+            <span class="cert-meta">Pengabdian Masyarakat UBL · Posyandu Soka Merah · 18 Nov 2026</span>
+            <span class="cert-open">Buka sertifikat →</span>
+          </div>
+        </a>
+
       </div>
+
+      <a class="btn" href="https://drive.google.com/drive/folders/141gQMJmHHvYkNf8F_YdIOtZtiKgCabnQ" target="_blank" rel="noopener">Lihat semua di Drive</a>
     </section>
 
     <!-- PROYEK (kerangka, diisi nanti) -->
@@ -350,13 +466,6 @@
       <div class="soon">
         Proyek akan ditambahkan segera.
       </div>
-      <!-- Nanti tambahkan kartu proyek di sini, contoh:
-      <div class="card">
-        <h3>Nama Proyek</h3>
-        <div class="meta">Tugas kuliah · 2026 · Google Colab</div>
-        <p>Penjelasan singkat.</p>
-      </div>
-      -->
     </section>
 
     <!-- KONTAK -->
