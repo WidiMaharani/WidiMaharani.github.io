@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Widi Maharani | Portofolio</title>
+  <title>Widi Maharani | Portfolio</title>
   <style>
     :root {
       --pink-50: #fff0f7;
@@ -47,10 +47,6 @@
       0%, 100% { transform: translateY(0) rotate(-2deg); }
       50% { transform: translateY(-12px) rotate(1deg); }
     }
-    @keyframes floatyCard2 {
-      0%, 100% { transform: translateY(0) rotate(2deg); }
-      50% { transform: translateY(-12px) rotate(-1deg); }
-    }
     @keyframes blobDrift {
       0%, 100% { transform: translate(0, 0) scale(1); }
       50% { transform: translate(30px, -20px) scale(1.1); }
@@ -88,7 +84,7 @@
       50% { transform: translateY(-4px); }
     }
 
-    /* BLOB DEKORATIF */
+    /* DECORATIVE BLOBS */
     .blob {
       position: fixed;
       border-radius: 50%;
@@ -218,6 +214,8 @@
       border: 1.5px solid var(--pink-500);
       color: var(--pink-600);
       background: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      font-family: inherit;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
     .btn:hover {
@@ -257,7 +255,7 @@
     }
     .photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    /* SPARKLE HIASAN */
+    /* SPARKLE */
     .sparkle {
       position: absolute;
       color: var(--pink-500);
@@ -302,7 +300,7 @@
       color: var(--plum);
     }
 
-    /* REVEAL SAAT SCROLL */
+    /* REVEAL ON SCROLL */
     .reveal {
       opacity: 0;
       transform: translateY(28px);
@@ -310,7 +308,7 @@
     }
     .reveal.show { opacity: 1; transform: translateY(0); }
 
-    /* TENTANG */
+    /* ABOUT */
     .about-grid {
       display: grid;
       grid-template-columns: 300px 1fr;
@@ -328,7 +326,6 @@
       box-shadow: 0 18px 44px rgba(200, 29, 107, 0.25);
       animation: floatyCard 7s ease-in-out infinite;
     }
-    .about-photo.alt { animation-name: floatyCard2; animation-duration: 8s; }
     .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
     .about-photo::after {
       content: "";
@@ -375,9 +372,12 @@
     /* SKILLS */
     .skills { display: flex; flex-wrap: wrap; gap: 10px; }
     .skill {
-      background: rgba(255, 255, 255, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, 0.92);
       border: 1px solid var(--line);
-      padding: 10px 20px;
+      padding: 9px 18px 9px 12px;
       border-radius: 999px;
       font-size: 0.92rem;
       font-weight: 600;
@@ -389,12 +389,21 @@
     .skills .skill:nth-child(2) { animation-delay: 0.08s; }
     .skills .skill:nth-child(3) { animation-delay: 0.16s; }
     .skills .skill:nth-child(4) { animation-delay: 0.24s; }
+    .skills .skill:nth-child(5) { animation-delay: 0.32s; }
+    .skills .skill:nth-child(6) { animation-delay: 0.40s; }
+    .skill-icon {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
     .skill:hover {
       transform: translateY(-3px) scale(1.05);
       background: var(--grad);
       color: #fff;
       border-color: transparent;
     }
+    .skill:hover .skill-icon { filter: brightness(0) invert(1); }
     .interest {
       display: inline-block;
       margin-top: 26px;
@@ -405,80 +414,101 @@
       animation: bob 3s ease-in-out infinite;
     }
 
-    /* PROYEK SAMPINGAN */
-    .side-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 28px;
+    /* SLIDERS (projects and certificates) */
+    .slider { position: relative; }
+    .slider-track {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 8px 4px 20px;
+      scrollbar-width: none;
     }
-    .side-card {
+    .slider-track::-webkit-scrollbar { display: none; }
+
+    .slide {
+      flex: 0 0 calc((100% - 44px) / 3);
+      scroll-snap-align: start;
       background: var(--card);
-      backdrop-filter: blur(8px);
       border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 22px;
-      box-shadow: 0 10px 28px rgba(200, 29, 107, 0.1);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(200, 29, 107, 0.12);
       transition: transform 0.3s ease, box-shadow 0.3s ease;
       display: flex;
       flex-direction: column;
+      animation: popIn 0.6s ease both;
     }
-    .side-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 44px rgba(200, 29, 107, 0.2);
+    .slide:nth-child(2) { animation-delay: 0.08s; }
+    .slide:nth-child(3) { animation-delay: 0.16s; }
+    .slide:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 22px 44px rgba(200, 29, 107, 0.24);
     }
-    .project-tag {
+    .slide:focus-visible { outline: 2px solid var(--pink-500); outline-offset: 3px; }
+
+    .slider.projects .slide { flex: 0 0 calc((100% - 28px) / 2); }
+
+    .slide-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .slider.projects .slide-img {
+      aspect-ratio: 16 / 10;
+      background: var(--grad-soft);
+    }
+    .slide-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .slide:hover .slide-img img { transform: scale(1.05); }
+
+    .slide-info {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .tag {
       align-self: flex-start;
+      display: inline-block;
       font-size: 0.68rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #fff;
       background: var(--grad);
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       font-weight: 700;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .side-card h3 {
+    .slide-title {
+      display: block;
       font-family: Georgia, serif;
-      font-weight: normal;
-      font-size: 1.12rem;
+      font-size: 1rem;
+      line-height: 1.4;
       color: var(--plum);
-      line-height: 1.35;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
-    .project-desc {
+    .slide-meta {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .slide-desc {
+      font-size: 0.86rem;
       color: var(--body);
-      font-size: 0.88rem;
-      line-height: 1.65;
-      margin-bottom: 18px;
+      line-height: 1.6;
     }
-    .project-cover {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      overflow: hidden;
-      padding: 0;
-      cursor: pointer;
-      background: var(--grad-soft);
-      box-shadow: 0 12px 28px rgba(200, 29, 107, 0.18);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      margin-top: auto;
-    }
-    .project-cover:hover {
-      transform: translateY(-4px) scale(1.01);
-      box-shadow: 0 20px 40px rgba(200, 29, 107, 0.28);
-    }
-    .project-cover img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.5s ease;
-    }
-    .project-cover:hover img { transform: scale(1.04); }
     .cover-hint {
       position: absolute;
       right: 10px;
@@ -493,7 +523,58 @@
       animation: bob 2.4s ease-in-out infinite;
     }
 
-    /* MODAL PROTOTYPE */
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 22px;
+      gap: 16px;
+    }
+    .slider-arrow {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--pink-500);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--pink-600);
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .slider-arrow:hover {
+      background: var(--grad);
+      color: #fff;
+      border-color: transparent;
+      transform: scale(1.08);
+    }
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .slider-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      border: none;
+      background: var(--pink-200);
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.3s ease, background 0.3s ease;
+    }
+    .slider-dot.active {
+      width: 28px;
+      background: var(--grad);
+    }
+
+    .skill-group-label { margin-bottom: 14px; }
+
+    /* MODAL (prototype, dashboard, and CV) */
     .modal {
       position: fixed;
       inset: 0;
@@ -557,6 +638,7 @@
       text-align: right;
       background: rgba(255, 230, 242, 0.95);
     }
+    .modal-foot[hidden] { display: none; }
     .modal-foot a {
       font-size: 0.88rem;
       color: var(--pink-600);
@@ -565,133 +647,7 @@
     }
     .modal-foot a:hover { text-decoration: underline; }
 
-    /* SERTIFIKAT - SLIDER */
-    .cert-slider { position: relative; }
-    .cert-track {
-      display: flex;
-      gap: 22px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      scroll-behavior: smooth;
-      padding: 8px 4px 20px;
-      scrollbar-width: none;
-    }
-    .cert-track::-webkit-scrollbar { display: none; }
-
-    .cert-slide {
-      flex: 0 0 calc((100% - 44px) / 3);
-      scroll-snap-align: start;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      overflow: hidden;
-      padding: 0;
-      cursor: zoom-in;
-      text-align: left;
-      font-family: inherit;
-      color: var(--text);
-      box-shadow: 0 12px 30px rgba(200, 29, 107, 0.12);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      animation: popIn 0.6s ease both;
-    }
-    .cert-slide:nth-child(2) { animation-delay: 0.08s; }
-    .cert-slide:nth-child(3) { animation-delay: 0.16s; }
-    .cert-slide:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 22px 44px rgba(200, 29, 107, 0.24);
-    }
-    .cert-img {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #fff;
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-    .cert-img img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      transition: transform 0.4s ease;
-    }
-    .cert-slide:hover .cert-img img { transform: scale(1.05); }
-    .cert-info { padding: 16px 18px 18px; }
-    .cert-role {
-      display: inline-block;
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #fff;
-      background: var(--grad);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-    .cert-title {
-      display: block;
-      font-family: Georgia, serif;
-      font-size: 0.98rem;
-      line-height: 1.4;
-      color: var(--plum);
-      margin-bottom: 6px;
-    }
-    .cert-meta {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .cert-controls {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 22px;
-      gap: 16px;
-    }
-    .cert-arrow {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 1.5px solid var(--pink-500);
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--pink-600);
-      font-size: 1.1rem;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .cert-arrow:hover {
-      background: var(--grad);
-      color: #fff;
-      border-color: transparent;
-      transform: scale(1.08);
-    }
-    .cert-dots {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .cert-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 999px;
-      border: none;
-      background: var(--pink-200);
-      cursor: pointer;
-      padding: 0;
-      transition: width 0.3s ease, background 0.3s ease;
-    }
-    .cert-dot.active {
-      width: 28px;
-      background: var(--grad);
-    }
-
-    /* LIGHTBOX SERTIFIKAT */
+    /* LIGHTBOX (certificates) */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -745,7 +701,16 @@
       box-shadow: 0 8px 20px rgba(242, 61, 140, 0.5);
     }
 
-    /* KONTAK */
+    .section-note {
+      color: var(--body);
+      max-width: 660px;
+      margin-bottom: 28px;
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    /* CONTACT */
     .contact-lead { margin-bottom: 22px; color: var(--body); }
     .contact-links { display: flex; flex-wrap: wrap; gap: 14px; }
     .contact-links a {
@@ -786,9 +751,9 @@
       .about-grid { grid-template-columns: 1fr; gap: 32px; }
       .about-media { max-width: 280px; margin: 0 auto; }
       .grid-2 { grid-template-columns: 1fr; }
-      .side-grid { grid-template-columns: 1fr; gap: 20px; }
+      .slide { flex: 0 0 78%; }
+      .slider.projects .slide { flex: 0 0 88%; }
       .modal-box { height: 80vh; }
-      .cert-slide { flex: 0 0 78%; }
       .lightbox-close { top: -10px; right: 0; }
       .sparkle { display: none; }
     }
@@ -811,12 +776,12 @@
     <div class="wrap">
       <a href="#home" class="logo">Widi Maharani</a>
       <ul>
-        <li><a href="#tentang">Tentang</a></li>
-        <li><a href="#pengalaman">Pengalaman</a></li>
-        <li><a href="#keahlian">Keahlian</a></li>
-        <li><a href="#proyek">Proyek</a></li>
-        <li><a href="#sertifikat">Sertifikat</a></li>
-        <li><a href="#kontak">Kontak</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certificates">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -829,90 +794,90 @@
       <span class="sparkle s2">✦</span>
       <span class="sparkle s3">✦</span>
       <div>
-        <span class="eyebrow">Mahasiswi Sistem Informasi · Data Science</span>
+        <span class="eyebrow">Information Systems Student · Data Science</span>
         <h1><span class="name-gradient">Widi Maharani</span></h1>
         <p class="lead">
-          Mahasiswa Sistem Informasi Universitas Budi Luhur dengan peminatan Data Science. Memiliki ketertarikan pada analisis data, pemrograman, dan inovasi teknologi. Senang mengeksplorasi ide, mengidentifikasi pola, serta mengubah data menjadi insight yang bernilai untuk mendukung pemecahan masalah.
+          Information Systems student at Universitas Budi Luhur, specializing in Data Science. Interested in data analysis, programming, and technology innovation. I enjoy exploring ideas, spotting patterns, and turning data into meaningful insights that support problem solving.
         </p>
         <div class="btns">
-          <a class="btn solid" href="cv.pdf" download>Download CV</a>
-          <a class="btn" href="#kontak">Hubungi saya</a>
+          <button class="btn solid" type="button" id="cvBtn">View CV</button>
+          <a class="btn" href="#contact">Contact me</a>
         </div>
       </div>
       <div class="photo-outer">
         <div class="photo-ring"></div>
         <div class="photo-wrap">
-          <img src="foto.jpg" alt="Foto Widi Maharani">
+          <img src="foto.jpg" alt="Photo of Widi Maharani">
         </div>
       </div>
     </header>
 
-    <!-- TENTANG -->
-    <section id="tentang">
-      <p class="label reveal">01 · Tentang saya</p>
-      <h2 class="reveal">Sedikit tentang saya</h2>
+    <!-- ABOUT -->
+    <section id="about">
+      <p class="label reveal">01 · About</p>
+      <h2 class="reveal">A little about me</h2>
 
       <div class="about-grid">
         <div class="about-media reveal">
           <div class="about-photo">
-            <img src="foto2.jpg" alt="Foto Widi Maharani">
+            <img src="foto2.jpg" alt="Photo of Widi Maharani">
           </div>
         </div>
         <div class="about-text reveal">
           <p>
-            Saya merupakan mahasiswa Program Studi Sistem Informasi Universitas Budi Luhur angkatan 2024 dengan peminatan Data Science. Dalam perjalanan akademik, saya terus memperluas pengetahuan di bidang pemrograman, pengolahan data, dan analisis menggunakan Python serta berbagai tools pendukung.
+            I am an Information Systems student at Universitas Budi Luhur (class of 2024), specializing in Data Science. Throughout my studies, I continue to deepen my knowledge of programming, data processing, and analysis using Python and various supporting tools.
           </p>
           <p>
-            Di luar akademik, saya aktif dalam organisasi dan dipercaya mengemban tanggung jawab sebagai Ketua Himpunan Mahasiswa Sistem Informasi (HIMASI) periode 2026/2027. Pengalaman ini mengasah kemampuan kepemimpinan, manajemen tim, komunikasi, serta pengambilan keputusan.
+            Beyond academics, I am active in organizations and entrusted with the role of Chairperson of the Information Systems Student Association (HIMASI) for the 2026/2027 period. This experience has sharpened my leadership, team management, communication, and decision-making skills.
           </p>
           <p>
-            Saya senantiasa terbuka terhadap tantangan dan kesempatan baru untuk belajar, berkolaborasi, serta mengembangkan kompetensi. Bagi saya, setiap pengalaman merupakan kesempatan untuk bertumbuh dan menghasilkan kontribusi yang berarti di bidang teknologi dan data.
+            I am always open to new challenges and opportunities to learn, collaborate, and grow my skills. For me, every experience is a chance to develop and make a meaningful contribution in technology and data.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- PENGALAMAN & PENDIDIKAN -->
-    <section id="pengalaman">
-      <p class="label reveal">02 · Perjalanan</p>
-      <h2 class="reveal">Pengalaman dan pendidikan</h2>
+    <!-- JOURNEY -->
+    <section id="journey">
+      <p class="label reveal">02 · Journey</p>
+      <h2 class="reveal">Experience and education</h2>
       <div class="grid-2">
 
         <div class="card reveal">
-          <p class="label" style="margin-bottom: 10px;">Organisasi</p>
+          <p class="label" style="margin-bottom: 10px;">Organization</p>
           <div class="timeline-item">
-            <h3>Ketua HIMASI</h3>
+            <h3>Chairperson, HIMASI</h3>
             <div class="meta">Universitas Budi Luhur · 2026/2027</div>
             <ul>
-              <li>Memimpin kepengurusan Himpunan Mahasiswa Sistem Informasi.</li>
-              <li>Mengoordinasikan program kerja dan kegiatan organisasi.</li>
-              <li>Membangun komunikasi dengan dosen, mahasiswa, dan pihak eksternal.</li>
+              <li>Lead the Information Systems Student Association.</li>
+              <li>Coordinate work programs and organizational activities.</li>
+              <li>Build communication with lecturers, students, and external parties.</li>
             </ul>
           </div>
           <div class="timeline-item">
-            <h3>Wakil Ketua PMR</h3>
+            <h3>Vice Chairperson, PMR</h3>
             <div class="meta">SMAN 7 Tangerang Selatan</div>
             <ul>
-              <li>Membantu ketua menjalankan program kerja PMR.</li>
-              <li>Mengoordinasikan anggota saat kegiatan sekolah.</li>
-              <li>Berpartisipasi dalam kegiatan sosial dan kesehatan.</li>
+              <li>Support the chairperson in running PMR work programs.</li>
+              <li>Coordinate members during school activities.</li>
+              <li>Take part in social and health activities.</li>
             </ul>
           </div>
         </div>
 
         <div class="card reveal">
-          <p class="label" style="margin-bottom: 10px;">Pendidikan</p>
+          <p class="label" style="margin-bottom: 10px;">Education</p>
           <div class="timeline-item">
-            <h3>S1 Sistem Informasi</h3>
-            <div class="meta">Universitas Budi Luhur · 2024 – sekarang</div>
-            <p>Peminatan Data Science.</p>
+            <h3>Bachelor of Information Systems</h3>
+            <div class="meta">Universitas Budi Luhur · 2024 – present</div>
+            <p>Specialization in Data Science.</p>
           </div>
           <div class="timeline-item">
-            <h3>SMA Jurusan IPA</h3>
+            <h3>Senior High School, Science Track</h3>
             <div class="meta">SMAN 7 Tangerang Selatan · 2021 – 2024</div>
           </div>
           <div class="timeline-item">
-            <h3>SMP</h3>
+            <h3>Junior High School</h3>
             <div class="meta">SMPN 15 Tangerang Selatan · 2019 – 2021</div>
           </div>
         </div>
@@ -920,151 +885,189 @@
       </div>
     </section>
 
-    <!-- KEAHLIAN -->
-    <section id="keahlian">
-      <p class="label reveal">03 · Keahlian</p>
-      <h2 class="reveal">Yang bisa saya kerjakan</h2>
+    <!-- SKILLS -->
+    <section id="skills">
+      <p class="label reveal">03 · Skills</p>
+      <h2 class="reveal">What I work with</h2>
 
-      <p class="label reveal" style="margin-bottom: 14px;">Alat</p>
+      <p class="label skill-group-label reveal">Tools and languages</p>
       <div class="skills reveal" style="margin-bottom: 36px;">
-        <span class="skill">Visual Studio Code</span>
-        <span class="skill">Google Colab</span>
+        <span class="skill"><img class="skill-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/python.svg" alt="" onerror="this.remove()">Python</span>
+        <span class="skill"><img class="skill-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/visualstudiocode.svg" alt="" onerror="this.remove()">Visual Studio Code</span>
+        <span class="skill"><img class="skill-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/mysql.svg" alt="" onerror="this.remove()">SQL</span>
+        <span class="skill"><img class="skill-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/php.svg" alt="" onerror="this.remove()">PHP</span>
+        <span class="skill"><img class="skill-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/tableau.svg" alt="" onerror="this.remove()">Tableau</span>
+        <span class="skill"><img class="skill-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/googlecolab.svg" alt="" onerror="this.remove()">Google Colab</span>
       </div>
 
-      <p class="label reveal" style="margin-bottom: 14px;">Soft skill</p>
+      <p class="label skill-group-label reveal">Soft skills</p>
       <div class="skills reveal">
         <span class="skill">Leadership</span>
-        <span class="skill">Manajemen Organisasi</span>
-        <span class="skill">Kerja Sama Tim</span>
-        <span class="skill">Komunikasi</span>
+        <span class="skill">Organizational Management</span>
+        <span class="skill">Teamwork</span>
+        <span class="skill">Communication</span>
       </div>
 
-      <span class="interest reveal">Sedang memperdalam Data Science ✦</span>
+      <span class="interest reveal">Currently deepening my Data Science skills ✦</span>
     </section>
 
-    <!-- PROYEK SAMPINGAN -->
-    <section id="proyek">
-      <p class="label reveal">05 · Proyek</p>
-      <h2 class="reveal">Proyek sampingan</h2>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <p class="label reveal">04 · Projects</p>
+      <h2 class="reveal">Side projects</h2>
 
-      <div class="side-grid">
+      <div class="slider projects reveal">
+        <div class="slider-track" id="projectTrack">
 
-        <article class="side-card reveal">
-          <span class="project-tag">UI/UX</span>
-          <h3>Aplikasi E-Commerce</h3>
-          <p class="project-desc">Aplikasi E-Commerce dirancang menggunakan Figma untuk menghadirkan pengalaman belanja online yang praktis dan mudah digunakan. Terinspirasi dari platform marketplace, desain ini mencakup katalog produk, pencarian, detail produk, keranjang, hingga proses pemesanan.</p>
-          <button class="project-cover" type="button"
-            data-title="Aplikasi E-Commerce"
+          <article class="slide" role="button" tabindex="0"
+            data-type="figma"
+            data-title="E-Commerce App"
             data-src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FbKYzq3trabKXEvcwonrMJ2%2FUi-Ux%3Fnode-id%3D67-21%26t%3DnwcTCRSzwRpgqNQX-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D0%253A1%26starting-point-node-id%3D4%253A2"
             data-link="https://www.figma.com/proto/bKYzq3trabKXEvcwonrMJ2/Ui-Ux?node-id=67-21&t=nwcTCRSzwRpgqNQX-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=4%3A2">
-            <img src="cover1.png" alt="Cover Aplikasi E-Commerce">
-            <span class="cover-hint">Lihat prototype →</span>
-          </button>
-        </article>
+            <div class="slide-img">
+              <img src="cover1.png" alt="Cover of the E-Commerce App design">
+              <span class="cover-hint">View prototype →</span>
+            </div>
+            <div class="slide-info">
+              <span class="tag">UI/UX</span>
+              <span class="slide-title">E-Commerce App</span>
+              <p class="slide-desc">An e-commerce application designed in Figma to deliver a practical and easy-to-use online shopping experience. Inspired by popular marketplace platforms, the design covers the product catalog, search, product details, shopping cart, and digital checkout.</p>
+            </div>
+          </article>
 
-        <article class="side-card reveal">
-          <span class="project-tag">RPL</span>
-          <h3>Sistem Manajemen Perpustakaan Digital</h3>
-          <p class="project-desc">Sistem Manajemen Perpustakaan Digital digunakan untuk mengelola data buku, anggota, peminjaman, dan pengembalian buku secara digital agar lebih rapi dan efisien dibandingkan sistem manual.</p>
-          <button class="project-cover" type="button"
-            data-title="Sistem Manajemen Perpustakaan Digital"
+          <article class="slide" role="button" tabindex="0"
+            data-type="figma"
+            data-title="Digital Library Management System"
             data-src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FbfldZQbfD31C5AAFUbIlO8%2FRPL%3Fnode-id%3D38-537%26p%3Df%26t%3DS9PvDAZHDMtktQBD-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D0%253A1%26starting-point-node-id%3D10%253A12"
             data-link="https://www.figma.com/proto/bfldZQbfD31C5AAFUbIlO8/RPL?node-id=38-537&p=f&t=S9PvDAZHDMtktQBD-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=10%3A12">
-            <img src="cover2.png" alt="Cover Sistem Manajemen Perpustakaan Digital">
-            <span class="cover-hint">Lihat prototype →</span>
-          </button>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- SERTIFIKAT -->
-    <section id="sertifikat">
-      <p class="label reveal">06 · Sertifikat</p>
-      <h2 class="reveal">Pelatihan dan kegiatan</h2>
-
-      <div class="cert-slider reveal">
-        <div class="cert-track" id="certTrack">
-
-          <button class="cert-slide" type="button" data-caption="Future Boss: Kenalan sama Dunia Project Manager di Dunia Teknologi">
-            <div class="cert-img"><img src="cert1.png" alt="Sertifikat Future Boss"></div>
-            <div class="cert-info">
-              <span class="cert-role">Peserta</span>
-              <span class="cert-title">Seminar Future Boss: Kenalan sama Dunia Project Manager di Dunia Teknologi</span>
-              <span class="cert-meta">Dies Natalis Universitas Trilogi · 29 Apr 2025</span>
+            <div class="slide-img">
+              <img src="cover2.png" alt="Cover of the Digital Library Management System design">
+              <span class="cover-hint">View prototype →</span>
             </div>
-          </button>
-
-          <button class="cert-slide" type="button" data-caption="Forum Diskusi Tugas Akhir">
-            <div class="cert-img"><img src="cert2.png" alt="Sertifikat Forum Diskusi Tugas Akhir"></div>
-            <div class="cert-info">
-              <span class="cert-role">Panitia</span>
-              <span class="cert-title">Forum Diskusi Tugas Akhir</span>
-              <span class="cert-meta">Fakultas Teknologi Informasi UBL · 25 Apr 2026</span>
+            <div class="slide-info">
+              <span class="tag">Software Engineering</span>
+              <span class="slide-title">Digital Library Management System</span>
+              <p class="slide-desc">A digital library management system for managing book data, members, borrowing, and returns more neatly and efficiently than manual systems.</p>
             </div>
-          </button>
+          </article>
 
-          <button class="cert-slide" type="button" data-caption="Webinar Cakrawala Vol. II">
-            <div class="cert-img"><img src="cert3.png" alt="Sertifikat Webinar Cakrawala"></div>
-            <div class="cert-info">
-              <span class="cert-role">Peserta</span>
-              <span class="cert-title">Webinar Cakrawala Vol. II: Sinergi Teknologi Artificial Fish Apartment untuk Perikanan Berkelanjutan</span>
-              <span class="cert-meta">Universitas Diponegoro · 23 Mei 2026</span>
+          <article class="slide" role="button" tabindex="0"
+            data-type="tableau"
+            data-title="Superstore Sales Analysis"
+            data-src="https://public.tableau.com/views/VISDAT_2412501070_WidiMaharani/totalpenjualanperkota?:language=en-US&:embed=y&:showVizHome=no&:display_count=n"
+            data-link="https://public.tableau.com/views/VISDAT_2412501070_WidiMaharani/totalpenjualanperkota?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link">
+            <div class="slide-img">
+              <img src="cover3.jpeg" alt="Superstore sales analysis dashboard in Tableau">
+              <span class="cover-hint">View dashboard →</span>
             </div>
-          </button>
-
-          <button class="cert-slide" type="button" data-caption="Staff Divisi Education Department HIMASI">
-            <div class="cert-img"><img src="cert4.png" alt="Sertifikat Staff HIMASI"></div>
-            <div class="cert-info">
-              <span class="cert-role">Staff</span>
-              <span class="cert-title">Staff Divisi Education Department HIMASI 2025/2026</span>
-              <span class="cert-meta">Himpunan Mahasiswa Sistem Informasi UBL</span>
+            <div class="slide-info">
+              <span class="tag">Data Visualization</span>
+              <span class="slide-title">Superstore Sales Analysis</span>
+              <p class="slide-desc">Processing and visualizing Superstore sales data to analyze customer segments, profit per sub-category, shipping modes, and total sales by category and city.</p>
             </div>
-          </button>
-
-          <button class="cert-slide" type="button" data-caption="Typescript Programming for Everything">
-            <div class="cert-img"><img src="cert5.png" alt="Sertifikat Typescript Programming"></div>
-            <div class="cert-info">
-              <span class="cert-role">Peserta</span>
-              <span class="cert-title">Kuliah Umum: Typescript Programming for Everything</span>
-              <span class="cert-meta">Fakultas Teknologi Informasi UBL · 8 Nov 2024</span>
-            </div>
-          </button>
-
-          <button class="cert-slide" type="button" data-caption="One Day Kebudiluhuran">
-            <div class="cert-img"><img src="cert6.png" alt="Sertifikat One Day Kebudiluhuran"></div>
-            <div class="cert-info">
-              <span class="cert-role">Peserta</span>
-              <span class="cert-title">One Day Kebudiluhuran: Teknologi dan Manusia, Melangkah Bersama dalam Jalan Kebudiluhuran</span>
-              <span class="cert-meta">Pusat Pengembangan Kebudiluhuran UBL · 3 Juli 2025</span>
-            </div>
-          </button>
-
-          <button class="cert-slide" type="button" data-caption="Narasumber Posyandu Soka Merah">
-            <div class="cert-img"><img src="cert7.png" alt="Sertifikat Narasumber Posyandu Soka Merah"></div>
-            <div class="cert-info">
-              <span class="cert-role">Narasumber</span>
-              <span class="cert-title">Pendampingan Digitalisasi Administrasi dan Peningkatan Kompetensi Kader Posyandu Soka Merah</span>
-              <span class="cert-meta">Pengabdian Kepada Masyarakat UBL · 18 Nov 2026</span>
-            </div>
-          </button>
+          </article>
 
         </div>
 
-        <div class="cert-controls">
-          <button class="cert-arrow" type="button" id="certPrev" aria-label="Sebelumnya">←</button>
-          <div class="cert-dots" id="certDots"></div>
-          <button class="cert-arrow" type="button" id="certNext" aria-label="Berikutnya">→</button>
+        <div class="slider-controls">
+          <button class="slider-arrow" type="button" id="projectPrev" aria-label="Previous project">←</button>
+          <div class="slider-dots" id="projectDots"></div>
+          <button class="slider-arrow" type="button" id="projectNext" aria-label="Next project">→</button>
         </div>
       </div>
     </section>
 
-    <!-- KONTAK -->
-    <section id="kontak">
-      <p class="label reveal">07 · Kontak</p>
-      <h2 class="reveal">Mari terhubung</h2>
+    <!-- CERTIFICATES -->
+    <section id="certificates">
+      <p class="label reveal">05 · Certificates</p>
+      <h2 class="reveal">Training and activities</h2>
+
+      <p class="section-note reveal">
+        A record of my involvement in seminars, workshops, and committee work since 2024. Each activity has been a chance to broaden my perspective, build connections, and sharpen my skills.
+      </p>
+
+      <div class="slider reveal">
+        <div class="slider-track" id="certTrack">
+
+          <article class="slide" role="button" tabindex="0" data-type="image" data-caption="Future Boss: Getting to Know the World of Project Management in Tech">
+            <div class="slide-img"><img src="cert1.png" alt="Certificate: Future Boss seminar"></div>
+            <div class="slide-info">
+              <span class="tag">Participant</span>
+              <span class="slide-title">Future Boss: Getting to Know the World of Project Management in Tech</span>
+              <span class="slide-meta">Universitas Trilogi Dies Natalis · 29 Apr 2025</span>
+            </div>
+          </article>
+
+          <article class="slide" role="button" tabindex="0" data-type="image" data-caption="Final Project Discussion Forum">
+            <div class="slide-img"><img src="cert2.png" alt="Certificate: Final Project Discussion Forum committee"></div>
+            <div class="slide-info">
+              <span class="tag">Committee</span>
+              <span class="slide-title">Final Project Discussion Forum</span>
+              <span class="slide-meta">Faculty of Information Technology, UBL · 25 Apr 2026</span>
+            </div>
+          </article>
+
+          <article class="slide" role="button" tabindex="0" data-type="image" data-caption="Cakrawala Webinar Vol. II">
+            <div class="slide-img"><img src="cert3.png" alt="Certificate: Cakrawala Webinar Vol. II"></div>
+            <div class="slide-info">
+              <span class="tag">Participant</span>
+              <span class="slide-title">Cakrawala Webinar Vol. II: Synergy of Technology and Artificial Fish Apartments for Sustainable Fisheries</span>
+              <span class="slide-meta">Universitas Diponegoro · 23 May 2026</span>
+            </div>
+          </article>
+
+          <article class="slide" role="button" tabindex="0" data-type="image" data-caption="Staff, Education Department, HIMASI">
+            <div class="slide-img"><img src="cert4.png" alt="Certificate: HIMASI Education Department staff"></div>
+            <div class="slide-info">
+              <span class="tag">Staff</span>
+              <span class="slide-title">Staff, Education Department, HIMASI 2025/2026</span>
+              <span class="slide-meta">Information Systems Student Association, UBL</span>
+            </div>
+          </article>
+
+          <article class="slide" role="button" tabindex="0" data-type="image" data-caption="Public Lecture: TypeScript Programming for Everything">
+            <div class="slide-img"><img src="cert5.png" alt="Certificate: TypeScript public lecture"></div>
+            <div class="slide-info">
+              <span class="tag">Participant</span>
+              <span class="slide-title">Public Lecture: TypeScript Programming for Everything</span>
+              <span class="slide-meta">Faculty of Information Technology, UBL · 8 Nov 2024</span>
+            </div>
+          </article>
+
+          <article class="slide" role="button" tabindex="0" data-type="image" data-caption="One Day Kebudiluhuran">
+            <div class="slide-img"><img src="cert6.png" alt="Certificate: One Day Kebudiluhuran"></div>
+            <div class="slide-info">
+              <span class="tag">Participant</span>
+              <span class="slide-title">One Day Kebudiluhuran: Technology and Humanity, Walking Together</span>
+              <span class="slide-meta">Center for Kebudiluhuran Development, UBL · 3 Jul 2025</span>
+            </div>
+          </article>
+
+          <article class="slide" role="button" tabindex="0" data-type="image" data-caption="Resource Person, Posyandu Soka Merah">
+            <div class="slide-img"><img src="cert7.png" alt="Certificate: Resource person at Posyandu Soka Merah"></div>
+            <div class="slide-info">
+              <span class="tag">Resource Person</span>
+              <span class="slide-title">Digitalization of Administration and Cadre Competency Development at Posyandu Soka Merah</span>
+              <span class="slide-meta">Community Service, UBL · 18 Nov 2026</span>
+            </div>
+          </article>
+
+        </div>
+
+        <div class="slider-controls">
+          <button class="slider-arrow" type="button" id="certPrev" aria-label="Previous certificate">←</button>
+          <div class="slider-dots" id="certDots"></div>
+          <button class="slider-arrow" type="button" id="certNext" aria-label="Next certificate">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <p class="label reveal">06 · Contact</p>
+      <h2 class="reveal">Let's connect</h2>
       <p class="contact-lead reveal">
-        Terbuka untuk peluang magang dan diskusi. Silakan hubungi saya lewat email atau LinkedIn.
+        Open to internship opportunities and collaboration. Feel free to reach out by email or LinkedIn.
       </p>
       <div class="contact-links reveal">
         <a href="mailto:widimaharani72@gmail.com">widimaharani72@gmail.com</a>
@@ -1076,57 +1079,63 @@
 
   </div>
 
-  <!-- MODAL PROTOTYPE -->
+  <!-- MODAL: prototype, dashboard, and CV -->
   <div class="modal" id="modal" aria-hidden="true">
     <div class="modal-backdrop"></div>
     <div class="modal-box" role="dialog" aria-modal="true">
       <div class="modal-head">
-        <span class="modal-title" id="modal-title"></span>
-        <button class="modal-close" type="button" id="modal-close">Tutup ✕</button>
+        <span class="modal-title" id="modalTitle"></span>
+        <button class="modal-close" type="button" id="modalClose">Close ✕</button>
       </div>
       <div class="modal-frame">
-        <iframe id="modal-iframe" allowfullscreen title="Prototype"></iframe>
+        <iframe id="modalIframe" allowfullscreen title="Preview"></iframe>
       </div>
-      <div class="modal-foot">
-        <a id="modal-link" href="#" target="_blank" rel="noopener">Buka layar penuh di Figma →</a>
+      <div class="modal-foot" id="modalFoot" hidden>
+        <a id="modalLink" href="#" target="_blank" rel="noopener">Open full screen →</a>
       </div>
     </div>
   </div>
 
-  <!-- LIGHTBOX SERTIFIKAT -->
+  <!-- LIGHTBOX: certificates -->
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lightbox-backdrop"></div>
     <div class="lightbox-box">
-      <button class="lightbox-close" type="button" id="lightbox-close" aria-label="Tutup">✕</button>
-      <img id="lightbox-img" src="" alt="Sertifikat">
-      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <button class="lightbox-close" type="button" id="lightboxClose" aria-label="Close">✕</button>
+      <img id="lightboxImg" src="" alt="Preview">
+      <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
   </div>
 
   <script>
-    // Animasi muncul saat di-scroll
-    const items = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
+    // Reveal on scroll
+    const revealItems = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add('show');
-          observer.unobserve(entry.target);
+          revealObserver.unobserve(entry.target);
         }
       });
     }, { threshold: 0.15 });
-    items.forEach((el) => observer.observe(el));
+    revealItems.forEach((el) => revealObserver.observe(el));
 
-    // Prototype Figma dibuka di modal
+    // Modal
     const modal = document.getElementById('modal');
-    const modalIframe = document.getElementById('modal-iframe');
-    const modalTitle = document.getElementById('modal-title');
-    const modalLink = document.getElementById('modal-link');
-    const modalClose = document.getElementById('modal-close');
+    const modalIframe = document.getElementById('modalIframe');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalFoot = document.getElementById('modalFoot');
+    const modalLink = document.getElementById('modalLink');
 
-    function openModal(btn) {
-      modalTitle.textContent = btn.dataset.title;
-      modalLink.href = btn.dataset.link;
-      modalIframe.src = btn.dataset.src;
+    function openModal({ title, src, link }) {
+      modalTitle.textContent = title;
+      modalIframe.src = src;
+      if (link) {
+        modalLink.href = link;
+        modalLink.textContent = link.includes('tableau') ? 'Open on Tableau Public →' : 'Open full screen in Figma →';
+        modalFoot.hidden = false;
+      } else {
+        modalFoot.hidden = true;
+      }
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -1139,67 +1148,23 @@
       document.body.style.overflow = '';
     }
 
-    document.querySelectorAll('.project-cover').forEach((btn) => {
-      btn.addEventListener('click', () => openModal(btn));
-    });
-    modalClose.addEventListener('click', closeModal);
+    document.getElementById('modalClose').addEventListener('click', closeModal);
     modal.querySelector('.modal-backdrop').addEventListener('click', closeModal);
 
-    // Slider sertifikat
-    const track = document.getElementById('certTrack');
-    const slides = Array.from(track.querySelectorAll('.cert-slide'));
-    const dotsWrap = document.getElementById('certDots');
-    const prevBtn = document.getElementById('certPrev');
-    const nextBtn = document.getElementById('certNext');
-
-    function slideStep() {
-      if (slides.length < 2) return slides[0] ? slides[0].offsetWidth : 0;
-      return slides[1].offsetLeft - slides[0].offsetLeft;
-    }
-
-    function maxIndex() {
-      const visible = Math.max(1, Math.round(track.clientWidth / slideStep()));
-      return Math.max(0, slides.length - visible);
-    }
-
-    slides.forEach((_, i) => {
-      const dot = document.createElement('button');
-      dot.className = 'cert-dot';
-      dot.type = 'button';
-      dot.setAttribute('aria-label', 'Sertifikat ' + (i + 1));
-      dot.addEventListener('click', () => {
-        track.scrollTo({ left: i * slideStep(), behavior: 'smooth' });
-      });
-      dotsWrap.appendChild(dot);
+    // CV viewer (view only, toolbar hidden where the browser allows it)
+    document.getElementById('cvBtn').addEventListener('click', () => {
+      openModal({ title: 'Curriculum Vitae', src: 'cv.pdf#toolbar=0&navpanes=0&view=FitH', link: null });
     });
 
-    const dots = Array.from(dotsWrap.querySelectorAll('.cert-dot'));
-
-    function updateDots() {
-      const index = Math.round(track.scrollLeft / slideStep());
-      dots.forEach((d, i) => d.classList.toggle('active', i === Math.min(index, maxIndex())));
-    }
-
-    prevBtn.addEventListener('click', () => {
-      track.scrollBy({ left: -slideStep(), behavior: 'smooth' });
-    });
-    nextBtn.addEventListener('click', () => {
-      track.scrollBy({ left: slideStep(), behavior: 'smooth' });
-    });
-    track.addEventListener('scroll', updateDots, { passive: true });
-    window.addEventListener('resize', updateDots);
-    updateDots();
-
-    // Klik sertifikat: buka gambar penuh
+    // Lightbox
     const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightbox-img');
-    const lightboxCaption = document.getElementById('lightbox-caption');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxCaption = document.getElementById('lightboxCaption');
 
-    function openLightbox(slide) {
-      const img = slide.querySelector('img');
-      lightboxImg.src = img.src;
-      lightboxImg.alt = img.alt;
-      lightboxCaption.textContent = slide.dataset.caption || '';
+    function openLightbox(src, caption, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || 'Preview';
+      lightboxCaption.textContent = caption || '';
       lightbox.classList.add('open');
       lightbox.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
@@ -1211,12 +1176,90 @@
       document.body.style.overflow = '';
     }
 
-    slides.forEach((slide) => {
-      slide.addEventListener('click', () => openLightbox(slide));
-    });
-    document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+    document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
     lightbox.querySelector('.lightbox-backdrop').addEventListener('click', closeLightbox);
 
+    // Slider helper
+    function setupSlider(trackEl, dotsEl, prevBtn, nextBtn) {
+      const slides = Array.from(trackEl.children);
+
+      const step = () => {
+        if (slides.length < 2) return slides[0] ? slides[0].offsetWidth : 0;
+        return slides[1].offsetLeft - slides[0].offsetLeft;
+      };
+      const perView = () => Math.max(1, Math.round(trackEl.clientWidth / step()));
+      const maxIndex = () => Math.max(0, slides.length - perView());
+
+      slides.forEach((_, i) => {
+        const dot = document.createElement('button');
+        dot.className = 'slider-dot';
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'Go to item ' + (i + 1));
+        dot.addEventListener('click', () => {
+          trackEl.scrollTo({ left: i * step(), behavior: 'smooth' });
+        });
+        dotsEl.appendChild(dot);
+      });
+
+      const dots = Array.from(dotsEl.querySelectorAll('.slider-dot'));
+
+      function updateDots() {
+        const index = Math.round(trackEl.scrollLeft / step());
+        const active = Math.min(index, maxIndex());
+        dots.forEach((d, i) => d.classList.toggle('active', i === active));
+      }
+
+      prevBtn.addEventListener('click', () => trackEl.scrollBy({ left: -step(), behavior: 'smooth' }));
+      nextBtn.addEventListener('click', () => trackEl.scrollBy({ left: step(), behavior: 'smooth' }));
+      trackEl.addEventListener('scroll', updateDots, { passive: true });
+      window.addEventListener('resize', updateDots);
+      updateDots();
+
+      return slides;
+    }
+
+    // Project slider
+    const projectSlides = setupSlider(
+      document.getElementById('projectTrack'),
+      document.getElementById('projectDots'),
+      document.getElementById('projectPrev'),
+      document.getElementById('projectNext')
+    );
+
+    // Certificate slider
+    const certSlides = setupSlider(
+      document.getElementById('certTrack'),
+      document.getElementById('certDots'),
+      document.getElementById('certPrev'),
+      document.getElementById('certNext')
+    );
+
+    // Project slides: Figma and Tableau open in the modal
+    projectSlides.forEach((slide) => {
+      const open = () => {
+        openModal({
+          title: slide.dataset.title,
+          src: slide.dataset.src,
+          link: slide.dataset.link
+        });
+      };
+      slide.addEventListener('click', open);
+      slide.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+
+    // Certificate slides: open the image in the lightbox
+    certSlides.forEach((slide) => {
+      const img = slide.querySelector('img');
+      const open = () => openLightbox(img.src, slide.dataset.caption || '', img.alt);
+      slide.addEventListener('click', open);
+      slide.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+
+    // Escape closes any open overlay
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (modal.classList.contains('open')) closeModal();
